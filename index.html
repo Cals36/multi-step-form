@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-step form</title>
+<link rel="icon" href="assets/images/favicon-32x32.png">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<main class="card">
+  <ol class="steps">
+    <li><b>1</b><span><small>Step 1</small>Your info</span></li>
+    <li><b>2</b><span><small>Step 2</small>Select plan</span></li>
+    <li><b>3</b><span><small>Step 3</small>Add-ons</span></li>
+    <li><b>4</b><span><small>Step 4</small>Summary</span></li>
+  </ol>
+
+  <form novalidate>
+    <section class="step">
+      <h1 tabindex="-1">Personal info</h1>
+      <p>Please provide your name, email address, and phone number.</p>
+      <label><span>Name</span><em id="e-name"></em><input name="name" autocomplete="name" placeholder="e.g. Stephen King" aria-describedby="e-name"></label>
+      <label><span>Email Address</span><em id="e-email"></em><input name="email" type="email" autocomplete="email" placeholder="e.g. stephenking@lorem.com" aria-describedby="e-email"></label>
+      <label><span>Phone Number</span><em id="e-phone"></em><input name="phone" type="tel" autocomplete="tel" placeholder="e.g. +1 234 567 890" aria-describedby="e-phone"></label>
+    </section>
+
+    <section class="step" hidden>
+      <h1 tabindex="-1">Select your plan</h1>
+      <p>You have the option of monthly or yearly billing.</p>
+      <div id="plans"></div>
+      <label class="toggle">Monthly <input type="checkbox" role="switch" id="yearly" aria-label="Yearly billing"> Yearly</label>
+    </section>
+
+    <section class="step" hidden>
+      <h1 tabindex="-1">Pick add-ons</h1>
+      <p>Add-ons help enhance your gaming experience.</p>
+      <div id="addons"></div>
+    </section>
+
+    <section class="step" hidden>
+      <h1 tabindex="-1">Finishing up</h1>
+      <p>Double-check everything looks OK before confirming.</p>
+      <div id="summary"></div>
+    </section>
+
+    <section class="step thanks" hidden>
+      <img src="assets/images/icon-thank-you.svg" alt="">
+      <h1 tabindex="-1">Thank you!</h1>
+      <p>Thanks for confirming your subscription! We hope you have fun using our platform. If you ever need support, please feel free to email us at support@loremgaming.com.</p>
+    </section>
+
+    <p id="error" role="alert"></p>
+    <nav><button type="button" id="back">Go Back</button><button id="next">Next Step</button></nav>
+  </form>
+</main>
+</body>
+</html>
